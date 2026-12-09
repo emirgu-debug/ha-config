@@ -56,12 +56,12 @@
       },
       {
         "id": "6947df12c44f48718358391d2ac4df68",
-        "url": "/local/community/Google-Map-Card/google-maps-card.js?v=1005504308-v6.04",
+        "url": "/local/community/Google-Map-Card/google-maps-card.js?v=1005504308-v6.05",
         "type": "module"
       },
       {
         "id": "6e4e712c722f4187a08a2d0952d9c0ae",
-        "url": "/webrtc/webrtc-camera.js?v=v3.6.1",
+        "url": "/webrtc/webrtc-camera.js?v=85beaee8",
         "type": "module"
       },
       {
