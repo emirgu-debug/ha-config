@@ -410,7 +410,8 @@
                         "style": {
                           "$": "div {\n  --webrtc-badge-display: none;\n}\n.badge, .info {\n  display: none !important;\n}\n"
                         }
-                      }
+                      },
+                      "muted": true
                     },
                     {
                       "type": "state-icon",
@@ -609,7 +610,8 @@
                         "style": {
                           "$": "div {\n  --webrtc-badge-display: none;\n}\n.badge, .info {\n  display: none !important;\n}\n"
                         }
-                      }
+                      },
+                      "muted": true
                     },
                     {
                       "type": "state-icon",
@@ -3095,14 +3097,11 @@
                   "width_desktop": "540px",
                   "cards": [
                     {
-                      "type": "picture-entity",
+                      "type": "custom:webrtc-camera",
                       "entity": "camera.leylas_room_hd_stream_direct",
-                      "camera_view": "auto",
-                      "show_name": false,
-                      "show_state": false,
-                      "tap_action": {
-                        "action": "more-info"
-                      },
+                      "muted": true,
+                      "ui": true,
+                      "background": false,
                       "grid_options": {
                         "columns": "full",
                         "rows": "auto"
