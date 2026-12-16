@@ -664,3 +664,84 @@
           entity_id: cover.leyla_panjur
   mode: queued
   max: 5
+- id: scene_aksam_modu
+  alias: Akşam Modu — gün batımı → 01:00 Gece
+  description: Gün batımında Akşam sahnesi; 01:00'de Gece sahnesi (her şey kapanır).
+  triggers:
+  - trigger: sun
+    event: sunset
+    id: aksam
+  - trigger: time
+    at: 01:00:00
+    id: gece
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: aksam
+      sequence:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.aksam
+        data:
+          transition: 2
+    - conditions:
+      - condition: trigger
+        id: gece
+      sequence:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.gece
+        data:
+          transition: 2
+  mode: single
+- id: scene_sabah_modu
+  alias: Sabah Modu — 06:30 aç, 08:00 kapat
+  description: 06:30 Sabah sahnesi; 08:00 ışıklar kapanır ve adaptif ışık tekrar açılır
+    (kedi mama açık kalır).
+  triggers:
+  - trigger: time
+    at: 06:30:00
+    id: ac
+  - trigger: time
+    at: 08:00:00
+    id: kapat
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: ac
+      sequence:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.sabah
+        data:
+          transition: 2
+    - conditions:
+      - condition: trigger
+        id: kapat
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id:
+          - light.bufe_arkasi_yer
+          - light.kartel_salon
+          - light.beyaz_aplik_hue
+          - light.bitki_hasir_hue
+          - light.tv_dixon_hue
+          - light.salon_calisma_masasi
+        data:
+          transition: 2
+      - action: switch.turn_off
+        target:
+          entity_id:
+          - switch.salon_aydinlatma_l1
+          - switch.salon_aydinlatma_l2
+          - switch.tv_aydinlatma_l1
+          - switch.tv_aydinlatma_l2
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.adaptif_isik
+  mode: single
